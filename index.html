@@ -599,6 +599,9 @@ td.name small{display:block;font-weight:400;color:var(--muted);font-size:12px}
 .ring .rnum{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 30px/1 var(--narrow);font-variant-numeric:tabular-nums}
 .ring .rnum small{font:600 9.5px var(--ui);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
 .dscore .verdict{text-align:center}
+/* карта на място в страничната колона: етикет и бележка един под друг на всички екрани (22.12.2026) */
+.detail .frow{grid-template-columns:22px minmax(0,1fr) auto;grid-template-areas:"i l p" "i n p";row-gap:2px;padding:8px 0}
+.detail .frow .fi{grid-area:i}.detail .frow .fl{grid-area:l;font-weight:700}.detail .frow .fn{grid-area:n;font-size:13px;color:var(--muted)}.detail .frow .fp{grid-area:p;align-self:center}
 /* ---- Телефони (22.12.2026): търсачката в първия екран, четима карта на място, по-къса страница ---- */
 @media (max-width:640px){
   /* първи екран: заглавие, търсачка, после обяснението */
@@ -741,7 +744,7 @@ td.name small{display:block;font-weight:400;color:var(--muted);font-size:12px}
    text appears immediately and the heavy work never delays it. Order is preserved. */
 (function(){
   var files=["data.js","tiles.js","app.js"],started=false;
-  function go(){if(started)return;started=true;files.forEach(function(f){var s=document.createElement("script");s.src=f+"?v=202612220130";s.async=false;document.body.appendChild(s)})}
+  function go(){if(started)return;started=true;files.forEach(function(f){var s=document.createElement("script");s.src=f+"?v=202612220136";s.async=false;document.body.appendChild(s)})}
   function afterPaint(){
     if(document.hidden){go();return}                       /* background tab: nothing to wait for */
     var fired=false;function once(){if(!fired){fired=true;setTimeout(go,0)}}
