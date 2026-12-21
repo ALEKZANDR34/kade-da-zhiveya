@@ -583,6 +583,26 @@ td.name small{display:block;font-weight:400;color:var(--muted);font-size:12px}
 :root[data-theme="atlas"] .footp{color:var(--muted)}
 :root[data-theme="atlas"] .footc{color:var(--muted)}
 :root[data-theme="atlas"] .dact .btn[aria-pressed="true"]{color:var(--panel)}
+/* ---- Телефони (22.12.2026): търсачката в първия екран, четима карта на място, по-къса страница ---- */
+@media (max-width:640px){
+  /* първи екран: заглавие, търсачка, после обяснението */
+  .hero{padding-top:270px}
+  .brand .eyebrow{order:1}.brand h1{order:2}.brand .tagline{order:3}.brand .finder{order:4;margin-top:16px}.brand .lede{order:5;font-size:14px;line-height:1.55;margin-top:18px}
+  .sglass input{font-size:16px}
+  .quick button{min-height:44px}
+  /* „Помогна ли ви сайтът?“ отива след класирането, преди методиката */
+  main.wrap{display:flex;flex-direction:column}
+  main.wrap>.rate{order:1}
+  main.wrap>.section{order:2}
+  /* най-добре обслужените: карти, които се плъзгат хоризонтално */
+  .topcard .toplist{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:8px;margin-inline:-4px;padding-inline:4px;-webkit-overflow-scrolling:touch}
+  .topcard .topitem{flex:0 0 78%;scroll-snap-align:start}
+  /* карта на място: етикет и бележка един под друг, процентът вдясно */
+  .frow{grid-template-columns:22px minmax(0,1fr) auto;grid-template-areas:"i l p" "i n p";row-gap:2px;padding:9px 0}
+  .frow .fi{grid-area:i}.frow .fl{grid-area:l;font-weight:700}.frow .fn{grid-area:n;font-size:13px;color:var(--muted)}.frow .fp{grid-area:p;align-self:center}
+  /* дълги списъци (имената на болниците) в кутия, която се превърта */
+  .dsec ul{max-height:16em;overflow:auto;overscroll-behavior:contain}
+}
 </style>
 
 <a class="skip" href="#main" data-i="skipL">Към съдържанието</a>
@@ -705,7 +725,7 @@ td.name small{display:block;font-weight:400;color:var(--muted);font-size:12px}
    text appears immediately and the heavy work never delays it. Order is preserved. */
 (function(){
   var files=["data.js","tiles.js","app.js"],started=false;
-  function go(){if(started)return;started=true;files.forEach(function(f){var s=document.createElement("script");s.src=f+"?v=202612220046";s.async=false;document.body.appendChild(s)})}
+  function go(){if(started)return;started=true;files.forEach(function(f){var s=document.createElement("script");s.src=f+"?v=202612220113";s.async=false;document.body.appendChild(s)})}
   function afterPaint(){
     if(document.hidden){go();return}                       /* background tab: nothing to wait for */
     var fired=false;function once(){if(!fired){fired=true;setTimeout(go,0)}}
