@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#080b13">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="bg_BG">
-<meta property="og:image" content="https://alekzandr34.github.io/kade-da-zhiveya/og.jpg">
+<meta property="og:image" content="https://alekzandr34.github.io/kade-da-zhiveya/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Глобус, завъртян към България, и заглавие „Къде да живея в България?“">
+<meta property="og:image:alt" content="Тъмна карта на България със светеща точка за всяко населено място и заглавие „Къде в България всичко е наблизо?“">
 <meta property="og:url" content="https://alekzandr34.github.io/kade-da-zhiveya/">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Къде да живея в България?">
@@ -744,7 +744,7 @@ td.name small{display:block;font-weight:400;color:var(--muted);font-size:12px}
    text appears immediately and the heavy work never delays it. Order is preserved. */
 (function(){
   var files=["data.js","extra.js","tiles.js","app.js"],started=false;
-  function go(){if(started)return;started=true;files.forEach(function(f){var s=document.createElement("script");s.src=f+"?v=202612221632";s.async=false;document.body.appendChild(s)})}
+  function go(){if(started)return;started=true;files.forEach(function(f){var s=document.createElement("script");s.src=f+"?v=202612221755";s.async=false;document.body.appendChild(s)})}
   function afterPaint(){
     if(document.hidden){go();return}                       /* background tab: nothing to wait for */
     var fired=false;function once(){if(!fired){fired=true;setTimeout(go,0)}}
