@@ -743,8 +743,8 @@ td.name small{display:block;font-weight:400;color:var(--muted);font-size:12px}
    They are fetched right after the first paint, so they never compete with it for the network, so the
    text appears immediately and the heavy work never delays it. Order is preserved. */
 (function(){
-  var files=["data.js","extra.js","tiles.js","app.js"],started=false;
-  function go(){if(started)return;started=true;files.forEach(function(f){var s=document.createElement("script");s.src=f+"?v=202612241403";s.async=false;document.body.appendChild(s)})}
+  var files=["data.js","extra.js","app.js"],started=false;
+  function go(){if(started)return;started=true;files.forEach(function(f){var s=document.createElement("script");s.src=f+"?v=202612241425";s.async=false;document.body.appendChild(s)})}
   function afterPaint(){
     if(document.hidden){go();return}                       /* background tab: nothing to wait for */
     var fired=false;function once(){if(!fired){fired=true;setTimeout(go,0)}}
@@ -759,6 +759,309 @@ td.name small{display:block;font-weight:400;color:var(--muted);font-size:12px}
 <noscript><p style="padding:24px;font:16px/1.5 sans-serif">За да работи картата и класирането е нужен JavaScript.</p></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Къде да живея: България","description":"Оценка от 0 до 10 за над 5300 населени места във всички 28 области на България според достъпа до училище, личен лекар, аптека, зъболекар и болница, по данни от официални регистри (НЗОК, НЗИС, МОН) и Wikidata.","spatialCoverage":"България","dateModified":"2026-09-30","copyrightNotice":"© 2026 Александър Недев. Всички права запазени.","license":"https://alekzandr34.github.io/kade-da-zhiveya/LICENSE.txt","creator":{"@type":"Person","name":"Александър Недев"},"inLanguage":["bg","en"]}</script>
 
+<!--v3mob-->
+<style id="v3css">
+/* Phone and tablet layout (below 1100px): five screens with a menu at the bottom. */
+html.v2m{--mb:#F4EFE6;--mc:#FFFDF8;--mi:#141A1F;--mu:#59636D;--ml:#DDD6C8;--ma:#0F766E;--mg:#08775A;--mw:#9A5200;--nav:64px;--sab:env(safe-area-inset-bottom,0px);--sat:env(safe-area-inset-top,0px);scroll-padding-top:12px}
+html.v2m[data-theme="dark"]{--mb:#0B1210;--mc:#14201D;--mi:#EDF3EE;--mu:#A3B5AC;--ml:#2A3A34;--ma:#3FBBA0;--mg:#5FD6B4;--mw:#F0BB4C}
+html.v2m body{background:var(--mb);color:var(--mi);font-family:var(--ui);padding:0}
+html.v2m .hero,html.v2m .m-s,html.v2m .scopebar{display:none}
+html.v2m main.wrap{max-width:none;padding:0;margin:0;display:block}
+html.v2m .foot{display:none}
+html.v2m[data-m="home"] .m-home,html.v2m[data-m="place"] .m-place,html.v2m[data-m="map"] .m-map,html.v2m[data-m="me"] .m-me,html.v2m[data-m="more"] .m-more{display:block}
+html.v2m .m-s{max-width:640px;margin:0 auto;padding:calc(14px + var(--sat)) 18px calc(var(--nav) + var(--sab) + 24px);outline:none}
+html.v2m .m-s .card{margin:0 0 12px;border-radius:22px;background:var(--mc);border:1px solid var(--ml);box-shadow:none}
+html.v2m .m-s .card::before{display:none}
+html.v2m .m-s h2{text-transform:none;letter-spacing:-.02em;font:800 20px/1.2 var(--ui);color:var(--mi)}
+.m-i{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* bottom menu */
+.m-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0F1720;padding:0 6px var(--sab);display:flex;justify-content:center}
+.m-nav button{flex:1;max-width:120px;height:var(--nav);border:0;background:none;color:#A3AFBB;font:600 12px var(--ui);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.m-nav button[aria-current="page"]{color:#3FE3B8}
+/* search */
+html.v2m .sbox{position:relative;width:100%}
+html.v2m .sglass{border-radius:16px;background:none;box-shadow:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+html.v2m .sglass::before,html.v2m .sglass::after{display:none}
+html.v2m #gs{height:52px;width:100%;border-radius:16px;font-size:16px;background:var(--mc);color:var(--mi);border:1px solid var(--ml);box-shadow:none;padding-left:46px}
+html.v2m #gs::placeholder{color:var(--mu);opacity:1}
+html.v2m .sbox svg{color:var(--mu)}
+html.v2m #gsl{z-index:70;max-height:46vh}
+html.v2m #gsl li{padding:12px}
+/* start */
+.m-top{display:flex;align-items:center;gap:9px}
+.m-top i{width:26px;height:26px;border-radius:8px;background:conic-gradient(from 200deg,#3FE3B8,#7C83FF,#FFD166,#3FE3B8)}
+html.v2m .m-top h1{font:800 16px/1.2 var(--ui);color:var(--mi);margin:0;padding:0;text-shadow:none;letter-spacing:-.01em;flex:1}
+html.v2m .m-top h1::after{display:none}
+.m-top button{border:1.5px solid currentColor;border-radius:11px;background:none;color:inherit;min-width:44px;height:40px;font:700 13px var(--ui)}
+.m-k{font:700 13px var(--ui);color:#B23A0A;margin:18px 0 0}html[data-theme="dark"] .m-k{color:#F0906C}
+html.v2m .m-s h2.m-h{font:800 clamp(32px,9.4vw,46px)/1.05 var(--ui);letter-spacing:-.04em;margin:8px 0 16px}
+.m-h em{display:block;font-style:normal;color:var(--ma)}
+html.v2m .m-home .quick{display:block;margin:12px 0 0;padding:0}
+html.v2m .m-home .quick>span:first-child{display:none}
+html.v2m .m-home #qbtns{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+html.v2m .m-home #qbtns button{min-height:44px;border-radius:13px;border:1.5px solid var(--mi);background:none;color:var(--mi);font:700 14px var(--ui);padding:6px;margin:0;box-shadow:none;text-shadow:none}
+html.v2m .m-home #qbtns button[aria-pressed="true"]{background:var(--mi);color:var(--mb)}
+.m-hm{display:block;width:100%;border:0;background:none;padding:0;margin:14px 0 0;cursor:pointer;--h0:#F3DDAE;--h1:#1F6B4C}
+html[data-theme="dark"] .m-hm{--h0:#26382F;--h1:#4FD1B0}
+.m-hm svg{width:100%;display:block}.m-hm .m{stroke:var(--mb);stroke-width:.8}.m-hm .o{fill:none;stroke:var(--mi);stroke-width:.9;opacity:.5}
+.m-leg{display:flex;align-items:center;justify-content:center;gap:9px;font:600 12.5px var(--ui);color:var(--mu)}
+.m-leg i{width:80px;height:8px;border-radius:5px;background:linear-gradient(90deg,var(--h0),color-mix(in srgb,var(--h1) 50%,var(--h0)),var(--h1))}
+.m-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:2px solid var(--mi);margin:14px 0 20px;padding-top:9px;font:500 12.5px/1.3 var(--ui);color:var(--mu)}
+.m-nums b{display:block;font:800 26px/1.15 var(--ui);letter-spacing:-.03em;color:var(--mi);font-variant-numeric:tabular-nums}
+html.v2m .topcard .toplist{display:flex;flex-direction:column;gap:7px;overflow:visible}
+html.v2m .topcard .topitem{width:100%;min-width:0;background:color-mix(in srgb,var(--mi) 4%,transparent);border-color:transparent}
+.m-lead{font:500 13px/1.5 var(--ui);color:var(--mu);margin:0 0 6px}
+/* place */
+html.v2m[data-m="place"] .m-place{padding-bottom:calc(var(--nav) + var(--sab) + 90px)}
+.m-hero{background:#0F1720;color:#fff;border-radius:24px;padding:18px 20px 14px;margin:12px 0;border:1px solid rgba(255,255,255,.08)}
+.m-hero small{color:#A9B5C1;font:600 13.5px/1.4 var(--ui)}
+html.v2m .m-s .m-hero h2{font:800 32px/1.1 var(--ui);letter-spacing:-.03em;margin:3px 0 2px;color:#fff;overflow-wrap:anywhere}
+.m-hero p{margin:0;color:#A9B5C1;font:500 14px var(--ui)}
+.m-bt{display:flex;justify-content:space-between;align-items:flex-end;margin-top:6px;font:700 18px/1.35 var(--ui)}
+.m-bt strong{font:800 74px/1 var(--ui);letter-spacing:-.05em}
+.m-card{background:var(--mc);border:1px solid var(--ml);border-radius:22px;padding:16px 18px;margin:0 0 12px}
+.m-card h3{margin:0 0 11px;font:800 16px var(--ui);color:var(--mi)}
+.m-row{margin-bottom:12px}.m-row:last-child{margin:0}
+.m-row div{display:flex;justify-content:space-between;gap:12px;font:14.5px/1.35 var(--ui);margin-bottom:6px}
+.m-row b{flex:none}.m-row em{font:600 13.5px/1.4 var(--ui);color:var(--mw);text-align:right}.m-row.ok em{color:var(--mg)}.m-row.no em{color:var(--mu)}
+.m-row>i{display:block;height:7px;border-radius:5px;background:color-mix(in srgb,var(--mi) 10%,transparent);overflow:hidden}
+.m-row u{display:block;height:100%;border-radius:5px;background:#F0A33A}.m-row.ok u{background:#16A37F}.m-row.far u{background:#E0604A}
+html.v2m .m-place .hist{height:84px;margin:0}html.v2m .m-place .hist i{background:color-mix(in srgb,var(--mi) 16%,transparent)}html.v2m .m-place .hist i.me{background:#0E8FD0}
+html.v2m .m-place .histax{font-size:12.5px;color:var(--mu)}
+.m-note{font:500 12.5px/1.45 var(--ui);color:var(--mu);margin:9px 0 0}
+html.v2m .m-place .osml{gap:7px}html.v2m .m-place .osml li{border-radius:12px;font-size:14px;background:color-mix(in srgb,var(--mi) 5%,transparent)}html.v2m .m-place .osml li em{font-size:12.5px;color:var(--mu);opacity:1}html.v2m .m-place .osml li.in em{color:var(--mg)}
+html.v2m .m-t{min-width:0;width:100%;border-collapse:collapse;table-layout:fixed;font:600 14px/1.3 var(--ui)}
+html.v2m .m-t th{position:static;background:none;color:var(--mi);text-transform:none;letter-spacing:0;border:0;white-space:normal;cursor:auto;font:700 13px/1.25 var(--ui);text-align:right;padding:0 0 7px 8px;overflow-wrap:anywhere;vertical-align:bottom}html.v2m .m-t th:first-child{width:34%}
+html.v2m .m-t td{border-bottom:0;border-top:1px solid var(--ml);padding:8px 0 8px 8px;text-align:right}html.v2m .m-t td:first-child{text-align:left;padding-left:0;font-weight:500;color:var(--mu)}html.v2m .m-t .y{color:var(--mg);font-weight:800}
+.m-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--mi);background:none;color:var(--mi);font:700 15px var(--ui);cursor:pointer;margin-top:12px}
+.m-btn.pri{background:var(--mi);color:var(--mb)}
+.m-act{position:fixed;left:0;right:0;bottom:calc(var(--nav) + var(--sab));z-index:55;display:none;justify-content:center;gap:10px;padding:9px 16px;background:var(--mc);border-top:1px solid var(--ml)}
+html.v2m[data-m="place"] .m-act{display:flex}.m-act .m-btn{margin:0;max-width:300px;min-height:46px}
+.m-act .m-btn[aria-pressed="true"] svg{fill:currentColor}
+/* the original card: only the parts that are not shown above */
+html.v2m .m-more1>summary{font:800 16px var(--ui);cursor:pointer;min-height:28px;color:var(--mi)}
+html.v2m .m-more1 #detail{background:none;border:0;padding:0;margin:0}
+html.v2m .m-more1 #detail>.dh,html.v2m .m-more1 #detail>.dact,html.v2m .m-more1 #detail>.frows,html.v2m .m-more1 #detail>.dist,html.v2m .m-more1 #detail>.osm{display:none}
+html.v2m .m-more1 #detail li,html.v2m .m-more1 #detail p{font-family:var(--ui);font-size:14px}
+/* map */
+html.v2m[data-m="map"]{overflow:hidden}
+html.v2m .m-map{position:fixed;inset:0 0 calc(var(--nav) + var(--sab));max-width:none;padding:0;background:#071012;color:#E8F0EC;overflow:hidden;--provedge:rgba(170,255,228,.5);--ctxfill:rgba(255,255,255,.03);--ctxedge:rgba(170,255,228,.18);--gold:#FFD166;--panel:#13201F;--ink:#E8F0EC}
+html.v2m .m-map .mapcard{position:absolute;inset:0;height:100%!important;max-height:none;margin:0;padding:0;background:none;border:0;border-radius:0;--h0:#10221F;--h1:#2FC79F}
+html.v2m .m-map .maphead,html.v2m .m-map .mapside,html.v2m .m-map .attrib{display:none}
+html.v2m .m-map .mapbody,html.v2m .m-map .mapcol{display:block;position:static}
+html.v2m .m-map .mapviewport{position:absolute;inset:calc(128px + var(--sat)) 0 158px;min-height:0;border-radius:0;overflow:visible;background:none;touch-action:none}
+html.v2m .m-map #map{width:100%;height:100%;overflow:visible;display:block;touch-action:none;background:none}
+html.v2m #map .munpoly{fill-opacity:1;stroke:#081311;stroke-width:.8px;vector-effect:non-scaling-stroke;transition:none;filter:none}
+html.v2m #map .munpoly.sel{stroke:#FFD166;stroke-width:2.2px}
+html.v2m #map .provoutline{stroke:rgba(170,255,228,.55);stroke-width:1.2px;vector-effect:non-scaling-stroke}
+html.v2m #map .provctx{vector-effect:non-scaling-stroke}
+html.v2m #map .dot{display:inline;opacity:1;transition:none;stroke:none;r:calc(3.6px*var(--u,2))}
+html.v2m #map .sg{fill:#7CFFD6}html.v2m #map .sy{fill:#FFD166}html.v2m #map .sr{fill:#FF7B7B}
+html.v2m #map .dot.sel{fill:#fff;stroke:#071012;stroke-width:2px;vector-effect:non-scaling-stroke;r:calc(6.5px*var(--u,2))}
+html.v2m #map .dot.dim{opacity:.25}html.v2m #map .dot.sel{opacity:1}
+html.v2m #map .hosp{display:none}html.v2m #map.swap{animation:none;opacity:1;transform:none}
+html.v2m #map .maplabel{font:800 calc(13px*var(--u,2)) var(--ui);fill:#fff;stroke:#071012;stroke-width:3px;paint-order:stroke;vector-effect:non-scaling-stroke}
+html.v2m .m-map .zoomctl{left:auto;right:12px;top:auto;bottom:10px;background:none;box-shadow:none;border:0}
+html.v2m .m-map .zoomctl button{width:44px;height:44px;border-radius:13px;background:#13201F;color:#E8F0EC;border:1px solid #2C423E;font-size:20px}
+.m-over{position:absolute;left:0;right:0;top:0;z-index:4;padding:calc(12px + var(--sat)) 14px 0;max-width:640px;margin:0 auto;display:grid;gap:8px;pointer-events:none}
+.m-over>*{pointer-events:auto}
+html.v2m .m-over #gs{background:#13201F;color:#E8F0EC;border-color:#2C423E;height:48px}html.v2m .m-over #gs::placeholder,html.v2m .m-over .sbox svg{color:#B8C9C2}
+html.v2m .m-over .selrow{display:flex;gap:8px;width:100%}
+html.v2m .m-over .msel{flex:1 1 0;min-width:0;max-width:none;height:44px;border-radius:13px;background:#13201F;color:#E8F0EC;border:1px solid #2C423E;font:600 14px var(--ui);padding:0 10px}
+html.v2m .m-over .msel:disabled{opacity:.55}html.v2m .m-over #setsel{display:none}html.v2m .m-over .msel option{color:#182420;background:#fff}
+.m-dl{justify-self:start;display:flex;align-items:center;gap:12px;background:#13201F;border-radius:11px;padding:7px 11px;font:600 12.5px var(--ui);color:#E8F0EC}
+.m-dl i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.m-dl i.g{width:64px;height:8px;border-radius:5px;margin:0;background:linear-gradient(90deg,#10221F,#2FC79F);outline:1px solid #2C423E}
+.m-sheet{position:absolute;left:0;right:0;bottom:0;z-index:4;max-width:640px;margin:0 auto;background:var(--mc);color:var(--mi);border-radius:22px 22px 0 0;padding:15px 20px 14px}
+.m-sr{display:flex;justify-content:space-between;align-items:center;gap:12px}.m-sr h3{font:800 23px/1.15 var(--ui);margin:0;letter-spacing:-.03em;overflow-wrap:anywhere}.m-sr p{margin:3px 0 0;font:500 13.5px/1.35 var(--ui);color:var(--mu)}.m-sr strong{font:800 44px/1 var(--ui);letter-spacing:-.05em}
+.m-sb{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px;font:600 13.5px/1.35 var(--ui);color:var(--mu)}.m-sb .m-btn{width:auto;margin:0;padding:0 24px;min-height:46px;flex:none}
+/* for me */
+html.v2m .quiz{padding:0;background:none!important;border:0!important}
+html.v2m .m-s .quiz h2{font:800 32px/1.1 var(--ui);letter-spacing:-.04em;margin:0 0 6px}
+html.v2m .quizhead{display:block}html.v2m .quizhead .hint{font:500 15px/1.45 var(--ui);color:var(--mu)}
+html.v2m #quizReset{margin:10px 0 0;min-height:44px}html.v2m #quizReset:disabled{display:none}
+html.v2m .needs{grid-template-columns:1fr;gap:8px;margin-top:14px}
+html.v2m .need{min-height:64px;padding:9px 14px;background:var(--mc);border-color:var(--ml);border-radius:17px}
+html.v2m .need::after{content:"";margin-left:auto;width:26px;height:26px;flex:none;border-radius:8px;border:2px solid var(--mu);display:grid;place-items:center;color:#fff;font:800 15px/1 var(--ui)}
+html.v2m .need:has(input:checked){border-color:var(--ma);background:color-mix(in srgb,var(--ma) 12%,var(--mc))}
+html.v2m .need:has(input:checked)::after{content:"✓";background:#0F766E;border-color:#0F766E}
+html.v2m .need .nt b{font-size:15.5px}html.v2m .need .nt small{font-size:13px;color:var(--mu)}
+html.v2m .m-me .weights{margin-top:14px;padding:6px 16px}html.v2m .m-me .wgrid{grid-template-columns:1fr}
+/* more */
+.m-list{list-style:none;margin:14px 0;padding:0;background:var(--mc);border:1px solid var(--ml);border-radius:20px;overflow:hidden}
+.m-list button{display:flex;align-items:center;width:100%;min-height:58px;padding:8px 18px;border:0;border-bottom:1px solid var(--ml);background:none;color:var(--mi);font:700 15.5px var(--ui);text-align:left;cursor:pointer}
+.m-list li:last-child button{border:0}.m-list button::after{content:"›";margin-left:auto;font-size:22px;color:var(--mu)}
+.m-set{display:flex;align-items:center;justify-content:space-between;padding:8px 4px;font:700 15px var(--ui)}
+html.v2m .m-set .themes,html.v2m .m-set .lang{position:static;background:#0F1720}
+html.v2m .m-set .lang button{min-height:42px}
+.m-back{border:0;background:none;color:var(--ma);font:700 15.5px var(--ui);min-height:44px;padding:0 4px;margin:0 0 6px;cursor:pointer}
+html.v2m .m-more [data-sub]{display:none}
+html.v2m[data-sub="rank"] .m-more [data-sub="rank"],html.v2m[data-sub="cmp"] .m-more [data-sub="cmp"],html.v2m[data-sub="fav"] .m-more [data-sub="fav"],html.v2m[data-sub="method"] .m-more [data-sub="method"],html.v2m[data-sub="rate"] .m-more [data-sub="rate"]{display:block}
+html.v2m[data-sub] .m-menu{display:none}html.v2m:not([data-sub]) .m-back{display:none}
+html.v2m .m-more .section{display:block}html.v2m .m-more .section .card,html.v2m .m-more .listcard{padding:18px 16px}
+html.v2m .m-more .section li,html.v2m .m-more .section p{font:15px/1.55 var(--ui)}
+html.v2m .m-empty{display:none}html.v2m #fav[hidden]+.m-empty{display:block}
+html.v2m body>#toast{position:fixed;left:50%;transform:translateX(-50%);top:auto;right:auto;bottom:calc(var(--nav) + var(--sab) + 72px);z-index:80;max-width:88vw}
+html.v2m .fchips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}html.v2m .fchips>*{flex:0 0 auto!important;width:auto}
+@media (max-height:500px) and (orientation:landscape){html.v2m .m-over,html.v2m .m-sheet{right:auto;width:330px;margin:0}html.v2m .m-sheet{border-radius:0 22px 0 0;padding:10px 16px}html.v2m .m-over .m-dl{display:none}html.v2m .m-map .mapviewport{inset:10px 66px 10px 340px}html.v2m .m-sr strong{font-size:34px}html.v2m .m-map .zoomctl{right:-58px}html.v2m{--nav:52px}}
+</style>
+<script>
+/* Phone and tablet layout: the existing blocks are moved into five screens and put back at 1100px and wider. Ids and behaviour stay the same. */
+(function(){
+  var mq=window.matchMedia("(max-width:1099.98px)"),root=document.documentElement,main=document.getElementById("main");if(!main)return;
+  var q=function(s){return document.querySelector(s)},isOn=false,moved=[],made=[],cur="home",sub="",tops={},S={},heatWas=null;
+  var IC={home:'<path d="M3 11 12 4l9 7M5 10v10h14V10"/>',place:'<path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',map:'<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',me:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',more:'<path d="M4 7h16M4 12h16M4 17h16"/>',heart:'<path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/>',share:'<path d="M12 15V4M8 8l4-4 4 4M5 13v7h14v-7"/>'};
+  function ic(n){return '<svg class="m-i" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>'}
+  var T={bg:{nav:{home:"Начало",place:"Място",map:"Карта",me:"За мен",more:"Още"},menu:"Основно меню",kick:"5381 населени места · 28 области",h:"Къде в България <em>всичко е наблизо?</em>",lo:"по-слаб достъп",hi:"по-добър",mapGo:"Отвори картата",n1:"места със 7 и нагоре",n2:"места под 4",n3:"средна оценка",lead:"Оценката показва само достъпа до услуги, не цялото качество на живот: работа, цени, природа, хора и сигурност не влизат в нея.",mun:"Община",pop:"жители",of:"от",places:"места",svc:"Услуги",dist:"Къде е сред всички места",cmp:"Сравни с близко място",score:"Оценка",other:"Сравни с друго място",more1:"Още за мястото",save:"Запази",saved:"Запазено",share:"Сподели",open:"Отвори",tap:"Докоснете община, за да видите местата в нея",far:"Всичко е в мястото",best:"Покажи най-добрите места",back:"‹ Назад",rank:"Класиране на местата",cmpM:"Сравни места",fav:"Запазени места",method:"Как се смята и източници",rate:"Оценете сайта",lang:"Език",theme:"Изглед",empty:"Още нямате запазени места. Отворете място и натиснете „Запази“.",under:"под 4"},
+    en:{nav:{home:"Home",place:"Place",map:"Map",me:"For me",more:"More"},menu:"Main menu",kick:"5,381 places · 28 provinces",h:"Where in Bulgaria is <em>everything close?</em>",lo:"weaker access",hi:"better",mapGo:"Open the map",n1:"places with 7 or more",n2:"places below 4",n3:"average score",lead:"The score shows access to services only, not overall quality of life: jobs, prices, nature, people and safety are not part of it.",mun:"Municipality",pop:"people",of:"of",places:"places",svc:"Services",dist:"Where it stands among all places",cmp:"Compare with a nearby place",score:"Score",other:"Compare with another place",more1:"More about the place",save:"Save",saved:"Saved",share:"Share",open:"Open",tap:"Tap a municipality to see its places",far:"Everything is in the place",best:"Show the best places",back:"‹ Back",rank:"Ranking",cmpM:"Compare places",fav:"Saved places",method:"How it works and sources",rate:"Rate the site",lang:"Language",theme:"Look",empty:"No saved places yet. Open a place and tap “Save”.",under:"below 4"}};
+  function ready(){return typeof AS!=="undefined"&&typeof sel!=="undefined"&&typeof zoomBy==="function"}
+  function en(){try{return lang==="en"}catch(e){return false}}
+  function X(){return en()?T.en:T.bg}
+  function dec(x,n){var v=(+x).toFixed(n==null?1:n);return en()?v:v.replace(".",",")}
+  function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function mk(tag,cls,html,to){var e=document.createElement(tag);e.className=cls;if(html)e.innerHTML=html;(to||main).appendChild(e);if(!to||to===document.body)made.push(e);return e}
+  function mv(el,to){if(!el)return;var ph=document.createComment("m");el.parentNode.insertBefore(ph,el);moved.push([el,ph]);to.appendChild(el)}
+  function part(el,html){var d=document.createElement("div");d.innerHTML=html;while(d.firstChild)el.appendChild(d.firstChild)}
+  function on(){
+    if(isOn)return;isOn=true;root.classList.add("v2m");if(window.kdzGlobe)window.kdzGlobe.stop();
+    ["home","place","map","me","more"].forEach(function(k){S[k]=mk("section","m-s m-"+k);S[k].tabIndex=-1});
+    part(S.home,'<div class="m-top"><i></i></div><p class="m-k" data-m3="kick"></p><h2 class="m-h" data-m3="h"></h2><div class="m-slot"></div><div class="m-q"></div><button type="button" class="m-hm" data-go3="mapall"></button><div class="m-nums"><div><b id="m3a">–</b><span data-m3="n1"></span></div><div><b id="m3b">–</b><span data-m3="n2"></span></div><div><b id="m3c">–</b><span data-m3="n3"></span></div></div><div class="m-best"></div><p class="m-lead" data-m3="lead"></p>');
+    mv(q(".hero h1"),S.home.querySelector(".m-top"));mv(q(".hero .quick"),S.home.querySelector(".m-q"));mv(q("#topcard"),S.home.querySelector(".m-best"));
+    part(S.place,'<div class="m-slot"></div><div class="m-pl"></div><details class="m-card m-more1"><summary data-m3="more1"></summary></details>');mv(q("#detail"),S.place.querySelector(".m-more1"));
+    mk("div","m-act",'<button type="button" class="m-btn" data-go3="fav">'+ic("heart")+'<span></span></button><button type="button" class="m-btn pri" data-go3="share">'+ic("share")+'<span data-m3="share"></span></button>',document.body);
+    mv(q("#mapcard"),S.map);part(S.map,'<div class="m-over"><div class="m-slot"></div><div class="m-sel"></div><div class="m-dl"></div></div><div class="m-sheet" aria-live="polite"></div>');mv(q(".scopebar .selrow"),S.map.querySelector(".m-sel"));
+    mv(q(".quiz"),S.me);mv(q("#weightsPanel"),S.me);part(S.me,'<button type="button" class="m-btn pri" data-go3="best" data-m3="best"></button>');
+    part(S.more,'<button type="button" class="m-back" data-go3="back" data-m3="back"></button><div class="m-menu"><h2 data-m3="moreT"></h2><ul class="m-list">'+["rank","cmp","fav","method","rate"].map(function(k){return '<li><button type="button" data-go3="sub:'+k+'" data-m3="'+(k==="cmp"?"cmpM":k)+'"></button></li>'}).join("")+'</ul><div class="m-set m-l"><span data-m3="lang"></span></div><div class="m-set m-th"><span data-m3="theme"></span></div></div>');
+    mv(q(".lang"),S.more.querySelector(".m-l"));mv(q("#themes"),S.more.querySelector(".m-th"));
+    [["rank",".listcard"],["cmp","#cmp"],["fav","#fav"],["method","main .section"],["rate","#rate"]].forEach(function(p){var d=document.createElement("div");d.setAttribute("data-sub",p[0]);S.more.appendChild(d);mv(q(p[1]),d);if(p[0]==="fav")part(d,'<p class="m-card m-empty" data-m3="empty"></p>')});
+    mv(q("#toast"),document.body);
+    var n=mk("nav","m-nav","",document.body);n.innerHTML=["home","place","map","me","more"].map(function(k){return '<button type="button" data-tab="'+k+'">'+ic(k)+'<span></span></button>'}).join("");
+    // jumps made by the page itself open the screen that holds the block
+    [["#cmp","cmp"],["#fav","fav"],["#srcCard","method"]].forEach(function(p){var el=q(p[0]);if(el)el.scrollIntoView=function(o){if(isOn){go("more",p[1]);if(p[1]!=="method")return}Element.prototype.scrollIntoView.call(el,o)}});
+    var st=history.state&&history.state.m,h=location.hash;
+    show(st||(/[#&]s=/.test(h)?"place":/[#&]p=(?!__all__)/.test(h)?"map":"home"),history.state&&history.state.sub);
+    texts();if(ready()){heatOn();drawMap();update()}
+  }
+  function off(){
+    if(!isOn)return;isOn=false;root.classList.remove("v2m");root.removeAttribute("data-m");root.removeAttribute("data-sub");
+    var sb=q(".sbox");if(sb&&home0){home0.parentNode.insertBefore(sb,home0);home0.remove();home0=null}
+    for(var i=moved.length-1;i>=0;i--){var m=moved[i];m[1].parentNode.replaceChild(m[0],m[1])}
+    made.forEach(function(e){e.remove()});moved=[];made=[];S={};lastPl="";
+    var m0=q("#map");if(m0)m0.style.removeProperty("--u");
+    if(ready()){if(heatWas===false){heat=false;syncHeatBtn()}heatWas=null;drawMap();}
+  }
+  var home0=null;
+  // the big map always shows the score colours here, because its on/off button is not on this layout
+  function heatOn(){if(heatWas===null){heatWas=heat;heat=true}}
+  function slot(k){var sb=q(".sbox"),t=S[k]&&S[k].querySelector(".m-slot");if(!sb||!t||t.contains(sb))return;if(!home0){home0=document.createComment("sbox");sb.parentNode.insertBefore(home0,sb)}t.appendChild(sb)}
+  function show(k,s){
+    if(!S[k])k="home";tops[cur+sub]=window.scrollY;var same=k===cur&&(s||"")===sub;cur=k;sub=k==="more"&&s||"";root.setAttribute("data-m",k);
+    if(sub)root.setAttribute("data-sub",sub);else root.removeAttribute("data-sub");slot(k);
+    document.querySelectorAll(".m-nav button").forEach(function(b){if(b.getAttribute("data-tab")===k)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+    window.scrollTo(0,same||k==="place"?0:tops[k+sub]||0);if(ready()){update();if(k==="map")rest()}
+  }
+  function go(k,s){if(k!==cur||(s||"")!==sub){try{if(!history.state||!history.state.m)history.replaceState({m:cur,sub:sub},"",location.href);history.pushState({m:k,sub:s||""},"",location.href)}catch(e){}}show(k,s)}
+  window.addEventListener("popstate",function(e){if(isOn)show(e.state&&e.state.m||"home",e.state&&e.state.sub)});
+  function best(){go("home");var c=q("#topcard");if(c)c.scrollIntoView({behavior:"smooth",block:"start"})}
+  function texts(){
+    var t=X();document.querySelectorAll("[data-m3]").forEach(function(e){var k=e.getAttribute("data-m3"),v=k==="moreT"?t.nav.more:t[k];if(e.innerHTML!==v)e.innerHTML=v});
+    document.querySelectorAll(".m-nav button").forEach(function(b){b.lastChild.textContent=t.nav[b.getAttribute("data-tab")]});var n=q(".m-nav");if(n)n.setAttribute("aria-label",t.menu);
+    var hm=q(".m-hm");if(hm)hm.setAttribute("aria-label",t.mapGo);
+  }
+  // all places of the country scored with the current priorities (same order rule as the ranking)
+  var allKey="",all=null;
+  function country(){
+    var key=JSON.stringify(W);if(key===allKey)return all;allKey=key;
+    var sc=new Map(),g=0,l=0,sum=0,bins=[],mun={};for(var i=0;i<20;i++)bins.push(0);
+    AS.forEach(function(s){var v=score(s);sc.set(s,v);if(v>=7)g++;else if(v<4)l++;sum+=v;bins[Math.min(19,Math.floor(v*2))]++;var k=s.p+"|"+s.m,m=mun[k]||(mun[k]=[0,0]);m[0]+=v;m[1]++});
+    var o=AS.slice().sort(function(a,b){return sc.get(b)-sc.get(a)||(b.gp+b.ph+b.dent)-(a.gp+a.ph+a.dent)}),rk=new Map();o.forEach(function(s,i){rk.set(s.n,i+1)});
+    return all={n:AS.length,g:g,l:l,avg:sum/AS.length,bins:bins,mun:mun,rk:rk};
+  }
+  // small country map for the start screen: outlines are drawn once, then only recoloured
+  var hmKey="";
+  function homeMap(){
+    var box=q(".m-hm");if(!box)return;var c=country();
+    if(!box.firstChild){var b=geomBBox([].concat.apply([],Object.values(PROV_SHAPES))),kx=Math.cos((b.latMin+b.latMax)/2*Math.PI/180),k=700/((b.lonMax-b.lonMin)*kx),px=function(lon,lat){return [((lon-b.lonMin)*kx*k+3).toFixed(1),((b.latMax-lat)*k+3).toFixed(1)]},h="";
+      Object.keys(MUN_SHAPES).forEach(function(p){Object.keys(MUN_SHAPES[p]).forEach(function(m){h+='<path class="m" data-k="'+esc(p+"|"+m)+'" fill-rule="evenodd" d="'+geomPath(MUN_SHAPES[p][m],px)+'"/>'})});
+      Object.keys(PROV_SHAPES).forEach(function(p){h+='<path class="o" d="'+geomPath(PROV_SHAPES[p],px)+'"/>'});
+      box.innerHTML='<svg viewBox="0 0 706 '+((b.latMax-b.latMin)*k+6).toFixed(0)+'" aria-hidden="true">'+h+'</svg><span class="m-leg"><span data-m3="lo"></span><i></i><span data-m3="hi"></span></span>';hmKey="";texts()}
+    if(hmKey===allKey)return;hmKey=allKey;
+    box.querySelectorAll(".m").forEach(function(e){var m=c.mun[e.getAttribute("data-k")],a=m?m[0]/m[1]:0;e.style.fill="color-mix(in srgb,var(--h1) "+Math.round(Math.max(0,Math.min(1,(a-3.5)/5.5))*100)+"%,var(--h0))"});
+  }
+  function name(n){var x=D.S.find(function(z){return z.n===n});return x?nm(x):n}
+  function note(s,k){var v=s.v[k],l=L();if(!v||v[0]==null)return noteFor(s,k);if(k==="city"&&v[1]>0)return dec(v[1])+" "+l.km;if(k!=="net"&&k!=="jobs"&&k!=="city"&&v[0]<1&&v[1]!=null)return dec(v[1])+" "+l.km+(v[2]?" · "+name(v[2]):"");return noteFor(s,k)}
+  function col(v){return v>=7?"#3FE3B8":v>=4?"#FFD166":"#FF8A7A"}
+  function colT(v){return v>=7?"var(--mg)":v>=4?"var(--mw)":"var(--low)"}
+  var lastPl="";
+  function place(){
+    var box=q(".m-pl");if(!box)return;var t=X(),l=L(),s=D.S.find(function(x){return x.n===sel});if(!s)return;var c=country();
+    var keys=KEYS.filter(function(k){return CORE.indexOf(k)>=0||W[k]>0});
+    var rows=keys.map(function(k){var v=s.v[k],p=v&&v[0]!=null?Math.round(v[0]*100):null,nt=note(s,k),cls=p==null?"no":(k==="city"?v[1]===0:v[0]===1)?"ok":p>0?"near":"far";
+      return '<div class="m-row '+cls+'"><div><b>'+esc(l.k[k])+'</b><em>'+esc(nt)+'</em></div><i><u style="width:'+(p||0)+'%"></u></i></div>'}).join("");
+    var mx=Math.max.apply(null,c.bins),me=Math.min(19,Math.floor(s.sc*2)),hist=c.bins.map(function(v,i){return '<i class="'+(i===me?"me":"")+'" style="height:'+Math.max(3,Math.round(v/mx*100))+'%"></i>'}).join("");
+    var osm=s.x?["kinder","shop","post","rail","sport","food"].map(function(k){var v=s.x[k];return '<li class="'+(v===0?"in":"")+'"><span>'+esc(l.osmL[k])+'</span><em>'+(v===0?l.osmIn:v==null?l.osmNone:dec(v[0])+" "+l.km+(v[1]?" · "+esc(v[1]):""))+'</em></li>'}).join(""):"";
+    var o=D.S.filter(function(x){return x.n!==s.n&&Math.abs(x.sc-s.sc)<=.8}).map(function(x){return {x:x,d:distKm(s,x)}}).filter(function(a){return a.d<=40}).sort(function(a,b){return a.d-b.d})[0],cmpH="";
+    if(o){var y=o.x,cell=function(z,k){var v=z.v[k];return v[0]==null?"–":(k==="city"?v[1]===0:v[0]===1)?"✓":k==="net"?Math.round(v[1])+" Mbps":k==="jobs"?dec(v[1])+"%":dec(v[1])+" "+l.km},tr=function(n,a,b,wa,wb){return '<tr><td>'+esc(n)+'</td><td class="'+(wa?"y":"")+'">'+a+'</td><td class="'+(wb?"y":"")+'">'+b+'</td></tr>'};
+      cmpH='<table class="m-t"><tr><th></th><th>'+esc(nm(s))+'</th><th>'+esc(nm(y))+'</th></tr>'+tr(t.score,dec(s.sc),dec(y.sc),s.sc>y.sc,y.sc>s.sc)+keys.map(function(k){var a=s.v[k][0],b=y.v[k][0];return tr(l.k[k],cell(s,k),cell(y,k),a!=null&&b!=null&&a>b,a!=null&&b!=null&&b>a)}).join("")+'</table>'}
+    var id=uid(s),h='<div class="m-hero"><small>'+t.mun+" "+esc(s.m)+" · "+esc(provName(s.p||curProv))+'</small><h2>'+esc(nm(s))+'</h2><p>'+(s.pop!=null?s.pop.toLocaleString(en()?"en":"bg")+" "+t.pop:"")+'</p><div class="m-bt"><span>№ '+c.rk.get(id)+'<br><small>'+t.of+" "+c.n+" "+t.places+'</small></span><strong style="color:'+col(s.sc)+'">'+dec(s.sc)+'</strong></div></div>'+
+      '<div class="m-card"><h3>'+t.svc+'</h3>'+rows+'</div><div class="m-card"><h3>'+t.dist+'</h3><div class="hist" aria-hidden="true">'+hist+'</div><div class="histax"><span>0</span><span>5</span><span>10</span></div></div>'+
+      (osm?'<div class="m-card"><h3>'+l.osmT+'</h3><ul class="osml">'+osm+'</ul><p class="m-note">'+l.osmNote+'</p></div>':"")+'<div class="m-card"><h3>'+(o?t.cmp:t.cmpM)+'</h3>'+cmpH+'<button type="button" class="m-btn" data-go3="cmpadd">'+t.other+'</button></div>';
+    if(h!==lastPl){lastPl=h;box.innerHTML=h}
+    var f=q(".m-act [data-go3=fav]");if(f){var is=fav.includes(id);f.setAttribute("aria-pressed",is);f.lastChild.textContent=is?t.saved:t.save}
+  }
+  function sheet(){
+    var box=q(".m-sheet");if(!box)return;var t=X(),l=L(),s=D.S.find(function(x){return x.n===sel});if(!s)return;
+    var w=null;CORE.forEach(function(k){if(k!=="city"&&s.v[k][0]<1&&(!w||s.v[k][1]>s.v[w][1]))w=k});
+    var h='<div class="m-sr"><div><h3>'+esc(nm(s))+'</h3><p>'+t.mun+" "+esc(s.m)+(s.pop!=null?" · "+s.pop.toLocaleString(en()?"en":"bg")+" "+t.pop:"")+'</p></div><strong style="color:'+colT(s.sc)+'">'+dec(s.sc)+'</strong></div><div class="m-sb"><span>'+(curProv===ALL?t.tap:w?esc(l.k[w])+": "+dec(s.v[w][1])+" "+l.km+(s.v[w][2]?", "+esc(name(s.v[w][2])):""):t.far)+'</span><button type="button" class="m-btn pri" data-go3="open">'+t.open+'</button></div>';
+    if(box.innerHTML!==h)box.innerHTML=h;
+  }
+  function legend(){var e=q(".m-dl");if(!e)return;var t=X(),d=curProv!==ALL||q("#map .m-far");var h=d?'<span><i style="background:#7CFFD6"></i>7–10</span><span><i style="background:#FFD166"></i>4–7</span><span><i style="background:#FF7B7B"></i>'+t.under+'</span>':'<span>'+t.lo+'</span><i class="g"></i><span>'+t.hi+'</span>';if(e.innerHTML!==h)e.innerHTML=h}
+  // after a zoom or a pan has settled: keep dots and labels the same size on the screen; far-in country view gets the dots of the visible part
+  var restT=0;
+  function rest(){clearTimeout(restT);restT=setTimeout(function(){
+    if(!isOn||cur!=="map"||!zoomState)return;var m=mapEl,r=m.getBoundingClientRect();if(!r.width)return;
+    var w=zoomState.baseW/zoomState.scale,hh=zoomState.baseH/zoomState.scale,u=Math.max(w/r.width,hh/r.height);m.style.setProperty("--u",u.toFixed(3));
+    var g=m.querySelector(".m-far");if(g)g.remove();
+    if(curProv===ALL&&zoomState.scale>=3){var px=mapProj().px,a=clientToSvg(0,0),b=clientToSvg(innerWidth,innerHeight),h="",c=country();
+      AS.forEach(function(s){var p=px(s.lon,s.lat);if(+p[0]<a.x||+p[0]>b.x||+p[1]<a.y||+p[1]>b.y||s.n===sel)return;h+='<circle class="dot '+(s.sc>=7?"sg":s.sc>=4?"sy":"sr")+'" data-n="'+esc(s.n)+'" cx="'+p[0]+'" cy="'+p[1]+'"/>'});
+      g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("class","m-far");g.innerHTML=h;m.appendChild(g)}
+    legend()},140)}
+  // a finger is wider than a dot: a tap picks the nearest place within 24px, otherwise the municipality
+  document.addEventListener("click",function(e){
+    if(!isOn)return;var t=e.target;
+    // the row or button is redrawn by its own handler, so note it now and open the place right after
+    if(t.closest&&((t.closest("#tbl tr[data-n]")&&!t.closest(".cmpbox"))||t.closest("#detail [data-sim]")))setTimeout(function(){go("place");window.scrollTo(0,0)},0);
+    if(t.closest&&t.closest("#map")){
+      if(dragMoved)return;var px=mapProj().px,p=clientToSvg(e.clientX,e.clientY),u=parseFloat(mapEl.style.getPropertyValue("--u"))||2,bestS=null,bd=24*u;
+      if(curProv!==ALL||q("#map .m-far"))D.S.forEach(function(s){var c=px(s.lon,s.lat),d=Math.hypot(c[0]-p.x,c[1]-p.y);if(d<bd){bd=d;bestS=s}});
+      if(bestS){e.stopPropagation();if(munsel.value&&munsel.value!==bestS.m){munsel.value=bestS.m;drawSetSelect(bestS.m)}select(bestS.n,false);rest();return}
+      var mu=t.closest(".munpoly");if(mu&&curProv===ALL){e.stopPropagation();var pr=mu.dataset.prov,mn=mu.dataset.mun;switchProv(pr,mn);var big=D.S.filter(function(s){return s.m===mn}).sort(function(a,b){return (b.pop||0)-(a.pop||0)})[0];if(big)select(big.n,false);rest()}
+      return}
+  },true);
+  document.addEventListener("click",function(e){
+    if(!isOn||!e.target.closest)return;var b=e.target.closest(".m-nav [data-tab]");if(b){var k=b.getAttribute("data-tab");if(k===cur&&!sub)window.scrollTo({top:0,behavior:"smooth"});else go(k);return}
+    b=e.target.closest("[data-go3]");
+    if(b){var a=b.getAttribute("data-go3");
+      if(a==="mapall"){if(curProv!==ALL){var o=D.S.find(function(x){return x.n===sel}),id=o&&uid(o);switchProv(ALL);if(id)select(id,false)}go("map")}
+      else if(a==="open")go("place");else if(a==="best")best();else if(a==="back")history.state&&history.state.sub&&history.length>1?history.back():show("more");
+      else if(a==="fav"){var f=q("#detail [data-dfav]");if(f)f.click()}else if(a==="share"){var sh=q("#detail [data-dshare]");if(sh)sh.click()}
+      else if(a==="cmpadd"){var s=D.S.find(function(x){return x.n===sel});if(s&&!cmp.includes(uid(s)))cmpAdd(uid(s),false);go("more","cmp")}
+      else if(a.indexOf("sub:")===0)go("more",a.slice(4));return}
+  });
+  var updT=0;
+  function update(){
+    if(!isOn||!ready())return;var c=country(),set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v};
+    set("m3a",c.g);set("m3b",c.l);set("m3c",dec(c.avg));if(cur==="home")homeMap();if(cur==="place")place();if(cur==="map"){sheet();legend()}
+  }
+  var det=document.getElementById("detail"),first=true;
+  new MutationObserver(function(){if(!isOn||!ready())return;if(first){first=false;if(heatWas===null){heatOn();if(!heatWas)drawMap()}}texts();clearTimeout(updT);update()}).observe(det,{childList:true});
+  window.kdzM={on:function(){return isOn},go:go,best:best,zoom:function(){if(isOn)rest()}};
+  // narrowing: the desktop block must first put its pieces back, so wait for it
+  function apply(){if(mq.matches)setTimeout(function(){if(mq.matches)on()},0);else off()}
+  if(mq.addEventListener)mq.addEventListener("change",apply);else mq.addListener(apply);
+  if(mq.matches)on();
+})();
+</script>
+<!--/v3mob-->
 <!--v2desk-->
 <style id="v2css">
 /* ---------- shared (all screens): new blocks in the place card and the needs quiz ---------- */
