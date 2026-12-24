@@ -744,7 +744,7 @@ td.name small{display:block;font-weight:400;color:var(--muted);font-size:12px}
    text appears immediately and the heavy work never delays it. Order is preserved. */
 (function(){
   var files=["data.js","extra.js","tiles.js","app.js"],started=false;
-  function go(){if(started)return;started=true;files.forEach(function(f){var s=document.createElement("script");s.src=f+"?v=202612221755";s.async=false;document.body.appendChild(s)})}
+  function go(){if(started)return;started=true;files.forEach(function(f){var s=document.createElement("script");s.src=f+"?v=202612241403";s.async=false;document.body.appendChild(s)})}
   function afterPaint(){
     if(document.hidden){go();return}                       /* background tab: nothing to wait for */
     var fired=false;function once(){if(!fired){fired=true;setTimeout(go,0)}}
@@ -1054,8 +1054,16 @@ html.v2d .v2-app{scroll-margin-top:var(--hdr)}html.v2d .v2-app .mapcard{scroll-m
   // ---------- dashboard of the selected place ----------
   var DT={bg:{crumb:"Къде да живея",map:"Карта · оценка по общини · щракнете за голямата карта",chosen:"Избрано място",fac:"Услуги",dist:"Сред всички места",distC:"от 0 до 10",low:"Най-добре обслужени малки места",lowN:"под 3000 жители",cmp:"Сравни с близко място",score:"Оценка",of:"от",mun:"Община",pop:"жители",none:"няма данни",cmpNote:function(a){return "Най-близкото място с подобна оценка ("+a+"). Зеленото е по-доброто."},nav:["Начало","Табло","Карта на България","Какво ви трябва","Класиране","Сравни","Как се смята"]},
     en:{crumb:"Where to live",map:"Map · score by municipality · click for the large map",chosen:"Selected place",fac:"Services",dist:"Among all places",distC:"from 0 to 10",low:"Best-served small places",lowN:"under 3,000 people",cmp:"Compare with a nearby place",score:"Score",of:"of",mun:"Municipality",pop:"people",none:"no data",cmpNote:function(a){return "The nearest place with a similar score ("+a+"). Green is better."},nav:["Start","Dashboard","Map of Bulgaria","What you need","Ranking","Compare","Method"]}};
-  var mapTimer=null,lastSig="";
-  function copyMap(){clearTimeout(mapTimer);mapTimer=setTimeout(function(){var m=document.getElementById("map");if(!m)return;var sig=(m.getAttribute("viewBox")||"")+"|"+(m.querySelector(".munpoly")||{}).outerHTML+"|"+(m.querySelector(".dot.sel")||{}).outerHTML+"|"+m.querySelectorAll(".munpoly").length+"|"+(typeof W!=="undefined"?JSON.stringify(W):"");if(sig===lastSig)return;lastSig=sig;[".v2-tmap .mbox",".v2-heromap"].forEach(function(sel){var t=document.querySelector(sel);if(!t)return;var c=m.cloneNode(true);c.querySelectorAll("circle:not(.sel),title,.zoomctl").forEach(function(e){e.remove()});c.removeAttribute("id");c.setAttribute("aria-hidden","true");c.classList.remove("swap");c.style.opacity="1";c.querySelectorAll("[id]").forEach(function(e){e.removeAttribute("id")});t.innerHTML="";t.appendChild(c)})},700)}
+  // light copies of the map (municipalities only). dash() rebuilds its tile on every change, so the last copy is put back at once and redrawn only when the map differs
+  var mapTimer=null,mapCopies={};
+  function copyMap(){
+    var boxes=[".v2-tmap .mbox",".v2-heromap"];
+    boxes.forEach(function(k){var t=document.querySelector(k),c=mapCopies[k];if(t&&c&&c.node.parentNode!==t){t.innerHTML="";t.appendChild(c.node)}});
+    clearTimeout(mapTimer);mapTimer=setTimeout(function(){var m=document.getElementById("map");if(!m)return;
+      var sig=(m.getAttribute("viewBox")||"")+m.getAttribute("class").replace(" swap","");m.querySelectorAll(".munpoly").forEach(function(p){sig+="|"+p.getAttribute("class")+p.getAttribute("data-mun")+p.getAttribute("style")});var sd=m.querySelector(".dot.sel");if(sd)sig+="|"+sd.outerHTML;
+      boxes.forEach(function(k){var t=document.querySelector(k);if(!t)return;var old=mapCopies[k];if(old&&old.sig===sig&&old.node.parentNode===t)return;
+        var c=m.cloneNode(true);c.querySelectorAll("circle:not(.sel),title,.zoomctl").forEach(function(e){e.remove()});c.removeAttribute("id");c.setAttribute("aria-hidden","true");c.classList.remove("swap");c.style.opacity="1";c.querySelectorAll("[id]").forEach(function(e){e.removeAttribute("id")});
+        t.innerHTML="";t.appendChild(c);mapCopies[k]={sig:sig,node:c}})},700)}
   function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function dash(){
     var box=document.querySelector(".v2-dash");if(!box)return;
